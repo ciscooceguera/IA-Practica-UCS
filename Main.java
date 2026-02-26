@@ -1,36 +1,26 @@
 public class Main {
     public static void main(String[] args) {
-        Grafo g = new Grafo();
+        try {
+            Grafo g = new Grafo();
 
-        // ---- Lista de adyacencia por código ----
-        // Ejemplo:
-        // A: B, C
-        // B: D, E
-        // C: F
-        // E: F
+            String archivo = (args.length >= 1) ? args[0] : "grafo.txt";
+            String inicio  = (args.length >= 2) ? args[1] : "A";
+            String objetivo= (args.length >= 3) ? args[2] : "F";
 
-        g.agregarArista("A", "B");
-        g.agregarArista("A", "C");
+            g.cargarDesdeArchivo(archivo);
 
-        g.agregarArista("B", "D");
-        g.agregarArista("B", "E");
+            System.out.println("=== PRÁCTICA 1: DFS y BFS ===");
+            System.out.println("Archivo: " + archivo);
+            System.out.println("Inicio: " + inicio + " | Objetivo: " + objetivo);
 
-        g.agregarArista("C", "F");
+            System.out.println("\n--- DFS ---");
+            Algoritmo.dfs(g, inicio, objetivo);
 
-        g.agregarArista("E", "F");
+            System.out.println("\n--- BFS ---");
+            Algoritmo.bfs(g, inicio, objetivo);
 
-        // (Asegurar nodos aislados si quieres)
-        g.agregarVertice("D");
-        g.agregarVertice("F");
-
-        String inicio = "A";
-        String objetivo = "F";
-
-        System.out.println("=== PRÁCTICA 1: DFS y BFS ===");
-        System.out.println("Inicio: " + inicio + " | Objetivo: " + objetivo);
-
-        System.out.println("\n-----------------------------");
-        Algoritmo.dfs(g, inicio, objetivo);
-        Algoritmo.bfs(g, inicio, objetivo);
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 }

@@ -27,7 +27,7 @@ public class Algoritmo {
 
                 ArrayList<String> hijos = g.vecinosDe(actual);
 
-                for (int i = hijos.size()-1; i>=0; i--){
+                for (int i = 0; i<=hijos.size()-1; i++){
                     String v = hijos.get(i);
                     if (!visitados.contains(v)){
                         pila.push(v);

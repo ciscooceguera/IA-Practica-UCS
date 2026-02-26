@@ -20,7 +20,7 @@ public class Pila<T> {
 
     public T pop() {
         if (tope == null) {
-
+            return null;
         }
         T v = tope.valor;
         tope = tope.siguiente;
@@ -30,7 +30,7 @@ public class Pila<T> {
 
     public T peek() {
         if (tope == null) {
-
+            return null;
         }
         return tope.valor;
     }

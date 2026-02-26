@@ -25,7 +25,7 @@ public class ColaSimple<T> {
 
     public T desencolar() {
         if (frente == null) {
-
+            return null;
         }
         T v = (T) frente.valor;
         frente = frente.siguiente;
@@ -36,7 +36,7 @@ public class ColaSimple<T> {
 
     public T peek() {
         if (frente == null) {
-
+            return null;
         }
         return (T) frente.valor;
     }
